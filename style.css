@@ -1,0 +1,566 @@
+/* =========================================
+   VIGILIA — MISAL DIGITAL
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&display=swap');
+
+/* VARIABLES */
+
+:root {
+    --paper: #f2ead8;
+    --paper-dark: #e5d8bd;
+
+    --ink: #211e19;
+    --red: #c84635;
+    --gray-ink: #625b50;
+
+}
+
+:root {
+    --font-gothic: 'UnifrakturMaguntia', serif;
+    --font-gothic-bold: 'UnifrakturCook', serif;
+    --font-book: 'IM Fell English', Georgia, serif;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    background-color: #171615;
+    color: var(--ink);
+
+    font-family: var(--font-book);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px 20px;
+}
+
+
+/* =========================================
+   PÁGINA
+   ========================================= */
+
+.missal-page {
+    position: relative;
+
+    width: 100%;
+    max-width: 1050px;
+
+    min-height: 1250px;
+
+    background-color: var(--paper);
+
+    padding: 35px 65px 30px;
+
+    border: 1px solid #b9aa91;
+
+    box-shadow:
+        0 0 0 7px #171615,
+        0 0 0 8px #777064,
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Marco interior */
+
+.page-frame {
+    position: absolute;
+
+    inset: 17px;
+
+    border: 1px solid #8e8069;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.page-frame::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border: 1px solid #c3b59b;
+}
+
+
+/* =========================================
+   ENCABEZADO Y GRABADO SUPERIOR
+   ========================================= */
+
+.page-header {
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+}
+
+.top-engraving {
+    width: 100%;
+    max-width: 690px;
+
+    margin: 0 auto 22px;
+
+    color: var(--ink);
+}
+
+.top-engraving img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    max-height: 110px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+
+.edition {
+    color: var(--red);
+
+    font-size: 14px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+
+h1 {
+    font-family: var(--font-gothic);
+
+    font-size: clamp(65px, 9vw, 105px);
+
+    font-weight: normal;
+
+    line-height: 1.1;
+
+    color: var(--ink);
+}
+
+
+.subtitle {
+    font-size: 17px;
+
+    font-style: italic;
+
+    color: var(--gray-ink);
+
+    margin-top: 4px;
+}
+
+
+.header-rule {
+    color: var(--red);
+
+    font-size: 25px;
+
+    margin: 18px auto 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+}
+
+.header-rule::before,
+.header-rule::after {
+    content: "";
+
+    display: block;
+
+    width: 100px;
+    height: 1px;
+
+    background-color: var(--ink);
+}
+
+
+/* =========================================
+   CUERPO EN DOS COLUMNAS
+   ========================================= */
+
+.missal-content {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 55px;
+
+    margin: 35px 0 40px;
+
+    flex: 1;
+}
+
+
+/* Columnas */
+
+.text-column {
+    color: #29251f;
+    font-family: var(--font-book);
+}
+
+
+/* Separación central */
+
+.right-column {
+    border-left: 1px solid #a99a83;
+
+    padding-left: 35px;
+}
+
+
+/* Títulos de sección */
+
+.chapter-heading {
+    font-family: var(--font-gothic-bold);
+    color: var(--red);
+    font-size: 27px;
+}
+
+.chapter-number {
+    font-family: var(--font-book);
+
+    font-size: 16px;
+}
+
+
+/* Párrafos */
+
+.text-column p {
+    margin-bottom: 17px;
+}
+
+.text-column .intro-text,
+.text-column .invitation-text {
+    margin-bottom: 18px;
+}
+
+
+/* Iniciales capitulares */
+
+.drop-cap {
+    float: left;
+
+    font-family: var(--font-gothic);
+
+    color: var(--red);
+
+    font-size: 76px;
+
+    line-height: 0.78;
+
+    padding-right: 9px;
+    padding-top: 5px;
+}
+
+
+/* Texto rojo */
+
+.red-text {
+    color: var(--red);
+
+    font-style: italic;
+
+    text-align: center;
+
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   GRABADO PEQUEÑO
+   ========================================= */
+
+.small-engraving {
+    width: 82%;
+
+    margin: 28px auto;
+
+    color: var(--ink);
+
+    text-align: center;
+}
+
+.small-engraving img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.small-engraving figcaption {
+    color: var(--red);
+
+    font-family: var(--font-gothic);
+
+    font-size: 21px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   ÁREA DE PARTICIPACIÓN
+   ========================================= */
+
+.record-area {
+    margin-top: 35px;
+
+    padding: 22px 12px;
+
+    border-top: 1px solid #a99a83;
+    border-bottom: 1px solid #a99a83;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.record-symbol {
+    color: var(--red);
+
+    font-size: 43px;
+
+    line-height: 1;
+}
+
+
+.record-caption,
+.notice {
+    color: #51483d;
+}
+
+
+/* Botón */
+
+.begin-button {
+    margin-top: 20px;
+
+    padding: 12px 28px;
+
+    background: transparent;
+
+    border: 1px solid var(--red);
+
+    color: var(--red);
+
+    font-family: var(--font-book);
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.begin-button:hover {
+    background-color: var(--red);
+
+    color: var(--paper);
+}
+
+
+.notice {
+    margin-top: 15px;
+
+    color: var(--gray-ink);
+
+    font-size: 13px;
+
+    font-style: italic;
+}
+
+
+/* =========================================
+   GRABADO INFERIOR
+   ========================================= */
+
+.bottom-engraving {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+
+    margin: 10px auto 20px;
+    text-align: center;
+}
+
+.bottom-engraving img {
+    display: block;
+
+    width: 100%;
+    max-height: 130px;
+
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+
+.page-footer {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid #a99a83;
+
+    padding-top: 12px;
+
+    color: var(--gray-ink);
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+.footer-symbol {
+    color: var(--red);
+
+    font-size: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .missal-page {
+        min-height: auto;
+
+        padding: 45px 30px 30px;
+    }
+
+    .missal-content {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+
+        margin-top: 35px;
+    }
+
+    .right-column {
+        border-left: none;
+
+        border-top: 1px solid #a99a83;
+
+        padding-left: 0;
+        padding-top: 30px;
+    }
+
+    .text-column {
+        font-size: 16px;
+    }
+
+    .page-footer {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 12px;
+    }
+
+}
+
+/* Ornamento del símbolo de grabación */
+
+.record-symbol img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+/* Ornamento debajo del título Ritual colectivo */
+
+.ritual-ornament img {
+    display: block;
+    width: 55px;
+    height: auto;
+    margin: 12px auto;
+    object-fit: contain;
+}
+
+.footer-symbol img {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+/* =========================================
+   TIPOGRAFÍA DEL MISAL
+   ========================================= */
+
+/* Subtítulo debajo de VIGILIA */
+.subtitle {
+    font-family: var(--font-gothic);
+}
+
+/* Texto de OFRENDA I */
+.left-column p {
+    font-family: var(--font-gothic);
+}
+
+/* Texto de INVOCACIÓN II */
+.right-column p {
+    font-family: var(--font-gothic);
+}
+
+/* Indicación: Para comenzar, pronunciá tu señal */
+.record-instruction {
+    font-family: var(--font-gothic);
+}
+
+/* Botón COMENZAR */
+.begin-button {
+    font-family: var(--font-gothic-bold);
+}
+
+/* Aviso de participación anónima */
+.notice {
+    font-family: var(--font-gothic);
+}
+
+/* Pie de página: Buenos Aires, Argentina / Ritual colectivo */
+.page-footer {
+    font-family: var(--font-gothic);
+}
