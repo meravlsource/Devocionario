@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -38,6 +39,7 @@
             <div class="record-symbol">
                 <img src="assets/images/ornament-symbol.svg" alt="">
             </div>
+
         </header>
 
 
@@ -70,15 +72,17 @@
                     encendida entre muchas.
                 </p>
 
-                <!-- ESPACIO PARA FUTURO GRABADO -->
+
+                <!-- GRABADO -->
                 <figure class="small-engraving">
 
-                    <img src="assets/images/praying-girl.jpg" alt="Ilustración antigua de una niña rezando">
-
+                    <img src="assets/images/praying-girl.jpg"
+                         alt="Ilustración antigua de una niña rezando">
 
                     <figcaption>
                         Una señal, una presencia
                     </figcaption>
+
                 </figure>
 
             </div>
@@ -104,7 +108,7 @@
                 </p>
 
                 <p class="red-text">
-                    Cada voz enciende una luz.
+                    Cada voz enciende una luz
                 </p>
 
 
@@ -119,27 +123,80 @@
                         Para comenzar, pronunciá tu señal:
                     </p>
 
-                    <button class="begin-button" id="begin-button" type="button">
+
+                    <!-- AVISO DE PARTICIPACIÓN -->
+
+                    <p class="participation-info">
+                        Tu voz será grabada, transformada y reproducida
+                        junto a otras voces. Sus palabras podrán aparecer
+                        fragmentadas en la proyección.
+                        No es necesario compartir tu nombre ni datos personales.
+                    </p>
+
+                    <p class="participation-info">
+                        El reconocimiento de voz puede utilizar un servicio
+                        externo del navegador. Al comenzar, aceptás participar
+                        de esta experiencia.
+                    </p>
+
+
+                    <!-- ACCESO AL ESPACIO COLECTIVO -->
+
+                    <div class="projection-access">
+
+                        <p class="projection-instruction">
+                            Antes de ofrecer tu voz, abrí el espacio colectivo
+                            en otra pestaña y regresá a esta página.
+                        </p>
+
+                        <a class="projection-link"
+                           href="projection.html"
+                           target="_blank"
+                           rel="noopener">
+                            Contemplar el espacio colectivo ↗
+                        </a>
+
+                        <p class="projection-instruction">
+                            Mantené ambas pestañas abiertas.
+                            Al finalizar tu grabación, regresá al espacio
+                            colectivo para contemplar tu ofrenda.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BOTÓN DE PARTICIPACIÓN -->
+
+                    <button class="begin-button"
+                            id="begin-button"
+                            type="button">
                         Comenzar
                     </button>
 
-                    <p class="notice" id="notice">
-                        Tu participación será anónima.
+                    <p class="notice" id="notice" role="status">
+                        Tu voz habitará este espacio
                     </p>
 
-                    <audio id="audio-player" controls hidden></audio>
 
-                    <button id="effect-button" type="button">
-                        Escuchar voz transformada
-                    </button>
+                    <!-- CONTROLES TÉCNICOS -->
 
-                    <button id="collective-button" type="button">
-                        Iniciar murmullo colectivo
-                    </button>
+                    <div class="technical-controls">
 
-                    <button id="stop-collective-button" type="button">
-                        Detener murmullo
-                    </button>
+                        <audio id="audio-player" controls hidden></audio>
+
+                        <button id="effect-button" type="button">
+                            Escuchar voz transformada
+                        </button>
+
+                        <button id="collective-button" type="button">
+                            Iniciar murmullo colectivo
+                        </button>
+
+                        <button id="stop-collective-button" type="button">
+                            Detener murmullo
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -154,7 +211,7 @@
         </div>
 
 
-        <!-- PIE -->
+        <!-- PIE DE PÁGINA -->
         <footer class="page-footer">
 
             <span>Buenos Aires · Argentina</span>
@@ -162,6 +219,7 @@
             <span class="footer-symbol">
                 <img src="assets/images/ornament-symbol.svg" alt="">
             </span>
+
             <span>Ritual colectivo</span>
 
         </footer>

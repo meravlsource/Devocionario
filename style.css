@@ -144,13 +144,15 @@ body {
 h1 {
     font-family: var(--font-gothic);
 
-    font-size: clamp(65px, 9vw, 105px);
+    font-size: clamp(30px, 8.5vw, 105px);
 
     font-weight: normal;
 
     line-height: 1.1;
 
     color: var(--ink);
+
+    max-width: 100%;
 }
 
 
@@ -563,4 +565,249 @@ h1 {
 /* Pie de página: Buenos Aires, Argentina / Ritual colectivo */
 .page-footer {
     font-family: var(--font-gothic);
+}
+
+/* =========================================
+   AJUSTES RESPONSIVE DEL MISAL
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    h1 {
+        font-size: clamp(28px, 10vw, 65px);
+    }
+
+    .edition {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .header-rule::before,
+    .header-rule::after {
+        width: 45px;
+    }
+
+    .missal-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .text-column {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .missal-page {
+        padding: 35px 23px 25px;
+    }
+
+    .page-frame {
+        inset: 9px;
+    }
+
+    h1 {
+        font-size: 10vw;
+    }
+
+    .drop-cap {
+        font-size: 60px;
+    }
+
+    .chapter-heading {
+        font-size: 24px;
+    }
+
+    .record-area {
+        padding: 20px 5px;
+    }
+}
+
+/* =========================================
+   CONTROLES TÉCNICOS DE DESARROLLO
+   ========================================= */
+
+.technical-controls {
+    display: none;
+}
+
+/* =========================================
+   AVISO DE PARTICIPACIÓN
+   ========================================= */
+
+.record-area .participation-info {
+
+    font-family: var(--font-book);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: var(--red);
+
+    letter-spacing: 0.5px;
+
+    max-width: 300px;
+
+    margin: 8px auto;
+}
+
+/* =========================================
+   ACCESO AL ESPACIO COLECTIVO
+   ========================================= */
+
+.projection-link,
+.projection-link:link,
+.projection-link:visited,
+.projection-link:active {
+
+    display: inline-block;
+
+    margin-top: 22px;
+
+    font-family: var(--font-gothic);
+
+    font-size: 15px;
+
+    color: var(--red);
+
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--red);
+
+    padding-bottom: 3px;
+
+    transition: opacity 0.3s ease;
+}
+
+.projection-link:hover {
+    color: var(--red);
+    opacity: 0.7;
+}
+
+/* =========================================
+   AJUSTES FINALES RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .page-header h1 {
+        font-size: 8.5vw;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .page-header h1 {
+        font-size: 7.5vw;
+        letter-spacing: -0.5px;
+    }
+}
+
+/* =========================================
+   OCULTAR CONTROLES TÉCNICOS
+   ========================================= */
+
+.technical-controls,
+#audio-player,
+#effect-button,
+#collective-button,
+#stop-collective-button {
+    display: none !important;
+}
+
+
+/* =========================================
+   DEVOCIONARIO — AVISO DE PARTICIPACIÓN
+   ========================================= */
+
+.record-area .participation-info {
+
+    font-family: var(--font-book);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: var(--red);
+
+    letter-spacing: 0.5px;
+
+    max-width: 300px;
+
+    margin: 8px auto;
+}
+
+
+/* =========================================
+   ACCESO AL ESPACIO COLECTIVO
+   ========================================= */
+
+.projection-access {
+
+    width: 100%;
+
+    max-width: 300px;
+
+    margin: 18px auto 5px;
+
+    text-align: center;
+}
+
+
+.record-area .projection-instruction {
+
+    font-family: var(--font-book);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: var(--gray-ink);
+
+    margin: 10px auto;
+
+    max-width: 280px;
+}
+
+
+.record-area .projection-link,
+.record-area .projection-link:link,
+.record-area .projection-link:visited,
+.record-area .projection-link:active {
+
+    display: inline-block;
+
+    font-family: var(--font-gothic);
+
+    font-size: 16px;
+
+    color: var(--red);
+
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--red);
+
+    padding-bottom: 3px;
+
+    margin: 8px auto;
+
+    transition: opacity 0.3s ease;
+}
+
+
+.record-area .projection-link:hover {
+
+    color: var(--red);
+
+    opacity: 0.7;
 }
