@@ -21,9 +21,16 @@ let globalGain;
 let isRecording = false;
 let audioGeneration = 0;
 
+// Comunicación con la pantalla de proyección
+const projectionChannel = new BroadcastChannel("devocionario");
+
 const effectButton = document.getElementById("effect-button");
 
-// Iniciar una grabación
+
+// ========================================
+// INICIAR UNA GRABACIÓN
+// ========================================
+
 async function startRecording() {
 
     if (isRecording) {
@@ -68,10 +75,18 @@ async function startRecording() {
 
         // Cuando termina la grabación
         mediaRecorder.onstop = () => {
+
             const audioBlob = new Blob(audioChunks, {
                 type: mediaRecorder.mimeType
             });
+
             recordings.push(audioBlob);
+
+            // Encender una nueva vela en la proyección
+            projectionChannel.postMessage({
+                type: "new-participation",
+                count: recordings.length
+            });
 
             console.log("Grabaciones acumuladas:", recordings.length);
             console.log(recordings);
@@ -107,6 +122,7 @@ async function startRecording() {
 
         // Comenzar a grabar
         mediaRecorder.start();
+
         beginButton.disabled = false;
 
         beginButton.textContent = "Detener grabación";
@@ -130,8 +146,13 @@ async function startRecording() {
     }
 }
 
-// Detener la grabación
+
+// ========================================
+// DETENER LA GRABACIÓN
+// ========================================
+
 function stopRecording() {
+
     if (mediaRecorder && mediaRecorder.state === "recording") {
 
         beginButton.disabled = true;
@@ -143,11 +164,17 @@ function stopRecording() {
     }
 }
 
+
 // Controlar el botón principal
+
 beginButton.addEventListener("click", () => {
+
     if (mediaRecorder && mediaRecorder.state === "recording") {
+
         stopRecording();
+
     } else {
+
         startRecording();
     }
 });
@@ -173,7 +200,9 @@ async function initAudio() {
 }
 
 
+// ========================================
 // CONTROL GENERAL DE VOLUMEN
+// ========================================
 
 function fadeVolume(target, duration) {
 
@@ -192,11 +221,18 @@ function fadeVolume(target, duration) {
 }
 
 
+// ========================================
 // ESPERA
+// ========================================
 
 function wait(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
+
+
+// ========================================
+// CREAR REVERBERACIÓN
+// ========================================
 
 function createReverb(context) {
 
@@ -220,18 +256,28 @@ function createReverb(context) {
     }
 
     const reverb = context.createConvolver();
+
     reverb.buffer = impulse;
 
     return reverb;
 }
+
+
+// ========================================
+// REPRODUCIR VOZ TRANSFORMADA
+// ========================================
+
 async function playProcessedVoice(recording = null, collective = false) {
 
     if (recordings.length === 0) {
+
         console.log("Todavía no hay grabaciones.");
+
         return;
     }
 
     // Crear el motor de audio
+
     if (isRecording || (collective && !collectivePlaying)) {
         return;
     }
@@ -241,10 +287,13 @@ async function playProcessedVoice(recording = null, collective = false) {
     await initAudio();
 
     // Obtener la última grabación
+
     const lastRecording = recording || recordings[recordings.length - 1];
 
     // Convertir el audio para poder procesarlo
+
     const arrayBuffer = await lastRecording.arrayBuffer();
+
     const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
 
     if (
@@ -256,16 +305,23 @@ async function playProcessedVoice(recording = null, collective = false) {
     }
 
     // Crear la fuente sonora
+
     const source = audioContext.createBufferSource();
+
     source.buffer = audioBuffer;
 
-    // Velocidad de reproducción
+
+    // VELOCIDAD DE REPRODUCCIÓN
+
     source.playbackRate.value = collective
         ? 0.65 + Math.random() * 0.45
         : 0.85;
 
+
     // FILTRO
+
     const filter = audioContext.createBiquadFilter();
+
     filter.type = "lowpass";
 
     filter.frequency.value = collective
@@ -274,63 +330,98 @@ async function playProcessedVoice(recording = null, collective = false) {
 
     filter.Q.value = 0.7;
 
+
     // DELAY
+
     const delay = audioContext.createDelay();
 
     delay.delayTime.value = collective
         ? 0.3 + Math.random() * 0.5
         : 0.45;
 
+
     // FEEDBACK
+
     const feedback = audioContext.createGain();
+
     feedback.gain.value = 0.55;
 
+
     // VOLUMEN DEL ECO
+
     const wetGain = audioContext.createGain();
+
     wetGain.gain.value = 0.45;
 
+
     // REVERBERACIÓN
+
     const reverb = createReverb(audioContext);
 
     const reverbGain = audioContext.createGain();
+
     reverbGain.gain.value = 0.65;
 
+
     // VOLUMEN GENERAL
+
     const masterGain = audioContext.createGain();
 
     masterGain.gain.value = collective
         ? 0.12 + Math.random() * 0.10
         : 0.4;
 
-    // Conectar los efectos
+
+    // CONECTAR LOS EFECTOS
+
     source.connect(filter);
 
+
     // Señal directa filtrada
+
     filter.connect(masterGain);
 
+
     // Señal con delay
+
     filter.connect(delay);
+
     delay.connect(feedback);
+
     feedback.connect(delay);
 
     delay.connect(wetGain);
+
     wetGain.connect(masterGain);
 
+
     // Conectar la reverberación
+
     filter.connect(reverb);
+
     delay.connect(reverb);
+
     reverb.connect(reverbGain);
+
     reverbGain.connect(masterGain);
 
+
     // Salida hacia el volumen general
+
     masterGain.connect(globalGain);
 
+
     // Reproducir
+
     source.start();
 
+
     // Liberar los efectos cuando termine la cola del eco
+
     source.onended = () => {
+
         setTimeout(() => {
+
             source.disconnect();
             filter.disconnect();
             delay.disconnect();
@@ -339,21 +430,34 @@ async function playProcessedVoice(recording = null, collective = false) {
             masterGain.disconnect();
             reverb.disconnect();
             reverbGain.disconnect();
+
         }, 12000);
     };
 
     console.log("Reproduciendo voz transformada");
 }
 
+
+// ========================================
+// BOTÓN DE VOZ TRANSFORMADA
+// ========================================
+
 effectButton.addEventListener("click", () => {
+
     playProcessedVoice().catch(console.error);
 });
+
+
+// ========================================
+// VARIABLES DEL MURMULLO COLECTIVO
+// ========================================
 
 const collectiveButton = document.getElementById("collective-button");
 
 const stopCollectiveButton = document.getElementById("stop-collective-button");
 
 let collectivePlaying = false;
+
 let collectiveTimer = null;
 
 
@@ -370,6 +474,7 @@ function playCollectiveVoice() {
     if (recordings.length > 0) {
 
         // Elegir una grabación aleatoria
+
         const index = Math.floor(
             Math.random() * recordings.length
         );
@@ -377,6 +482,7 @@ function playCollectiveVoice() {
         const selectedRecording = recordings[index];
 
         // Reproducir con efectos variables
+
         playProcessedVoice(selectedRecording, true)
             .catch(console.error);
 
@@ -384,6 +490,7 @@ function playCollectiveVoice() {
     }
 
     // Esperar entre 3 y 7 segundos
+
     const nextTime = 3000 + Math.random() * 4000;
 
     collectiveTimer = setTimeout(
@@ -393,7 +500,9 @@ function playCollectiveVoice() {
 }
 
 
+// ========================================
 // INICIAR MURMULLO
+// ========================================
 
 async function startCollective() {
 
@@ -421,7 +530,9 @@ async function startCollective() {
 }
 
 
+// ========================================
 // DETENER MURMULLO
+// ========================================
 
 function stopCollective() {
 
@@ -437,12 +548,16 @@ function stopCollective() {
 }
 
 
+// ========================================
 // BOTONES DE PRUEBA
+// ========================================
 
 collectiveButton.addEventListener("click", () => {
+
     startCollective().catch(console.error);
 });
 
 stopCollectiveButton.addEventListener("click", () => {
+
     stopCollective();
 });
