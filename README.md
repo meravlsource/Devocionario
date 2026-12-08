@@ -363,5 +363,3 @@ y utilizar el mismo origen.
 Devocionario propone un espacio donde la tecnología no
 solamente registra una presencia, sino que permite
 transformarla en una experiencia sensible y colectiva.
-
-Cada voz enciende una luz.
