@@ -9,7 +9,14 @@
 **Año:** 2026  
 **Lugar:** Buenos Aires, Argentina
 
----
+## Obra publicada
+
+[Devocionario — Ritual colectivo](https://devocionario-colectivo.netlify.app/)
+
+La versión online permite experimentar el funcionamiento de la
+instalación audiovisual fuera del espacio expositivo.
+
+Se recomienda utilizar Google Chrome desde una computadora.
 
 ## Descripción de la obra
 
