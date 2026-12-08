@@ -21,11 +21,124 @@ let globalGain;
 let isRecording = false;
 let audioGeneration = 0;
 
+// Reconocimiento de voz
+
+let recognition = null;
+let recognizedText = "";
+
 // Comunicación con la pantalla de proyección
 const projectionChannel = new BroadcastChannel("devocionario");
 
 const effectButton = document.getElementById("effect-button");
 
+// ========================================
+// DEVOCIONARIO — RECONOCIMIENTO DE VOZ
+// ========================================
+
+function startSpeechRecognition() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        console.log("Reconocimiento de voz no disponible.");
+
+        return;
+    }
+
+    recognizedText = "";
+
+    try {
+
+        recognition = new SpeechRecognition();
+
+        recognition.lang = "es-AR";
+
+        recognition.continuous = true;
+
+        recognition.interimResults = false;
+
+        recognition.onstart = () => {
+
+            console.log("Reconocimiento de voz iniciado");
+        };
+
+        recognition.onresult = (event) => {
+
+            for (
+                let i = event.resultIndex;
+                i < event.results.length;
+                i++
+            ) {
+
+                if (event.results[i].isFinal) {
+
+                    const transcript =
+                        event.results[i][0].transcript;
+
+                    recognizedText += transcript + " ";
+
+                    // Enviar las palabras reconocidas a la proyección
+
+                    projectionChannel.postMessage({
+                        type: "new-words",
+                        text: transcript
+                    });
+
+                    console.log(
+                        "Palabras reconocidas:",
+                        transcript
+                    );
+                }
+            }
+        };
+
+        recognition.onerror = (event) => {
+
+            console.warn(
+                "Error de reconocimiento:",
+                event.error
+            );
+        };
+
+        recognition.onend = () => {
+
+            console.log(
+                "Texto final:",
+                recognizedText
+            );
+        };
+
+        recognition.start();
+
+    } catch (error) {
+
+        console.warn(
+            "No se pudo iniciar el reconocimiento:",
+            error
+        );
+    }
+}
+
+
+// DETENER RECONOCIMIENTO
+
+function stopSpeechRecognition() {
+
+    if (recognition) {
+
+        try {
+
+            recognition.stop();
+
+        } catch (error) {
+
+            console.warn(error);
+        }
+    }
+}
 
 // ========================================
 // INICIAR UNA GRABACIÓN
@@ -123,6 +236,8 @@ async function startRecording() {
         // Comenzar a grabar
         mediaRecorder.start();
 
+        startSpeechRecognition();
+
         beginButton.disabled = false;
 
         beginButton.textContent = "Detener grabación";
@@ -158,6 +273,8 @@ function stopRecording() {
         beginButton.disabled = true;
 
         mediaRecorder.stop();
+
+        stopSpeechRecognition();
 
         beginButton.textContent = "Comenzar";
         notice.textContent = "Procesando tu voz...";

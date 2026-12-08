@@ -235,3 +235,73 @@ body {
         opacity: 1;
     }
 }
+
+/* ========================================
+   DEVOCIONARIO — PALABRAS ESPECTRALES
+   ======================================== */
+
+.spectral-word {
+
+    position: absolute;
+
+    font-family: "Times New Roman", serif;
+
+    font-weight: 400;
+
+    color: #d8d1c4;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    filter: blur(var(--word-blur, 2px));
+
+    text-shadow: 0 0 15px rgba(220, 210, 190, 0.2);
+
+    animation: spectral-drift
+        var(--word-duration, 25s)
+        ease-in-out forwards;
+}
+
+
+/* ========================================
+   MOVIMIENTO ESPECTRAL
+   ======================================== */
+
+@keyframes spectral-drift {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translate(-50%, -50%);
+
+        filter: blur(8px);
+    }
+
+    25% {
+
+        opacity: var(--word-opacity, 0.4);
+
+        filter: blur(var(--word-blur, 2px));
+    }
+
+    65% {
+
+        opacity: var(--word-opacity, 0.4);
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: translate(
+            calc(-50% + 20px),
+            calc(-50% - 35px)
+        );
+
+        filter: blur(10px);
+    }
+}
